@@ -6,6 +6,9 @@ interface BarChartProps {
   comparisons?: number;
   writes?: number;
   title?: string;
+  subtitle?: string;
+  badge?: string;
+  badgeTone?: 'winner' | 'done';
   compact?: boolean;
 }
 
@@ -30,11 +33,14 @@ export function BarChart({
   comparisons = 0,
   writes = 0,
   title = 'Array View',
+  subtitle,
+  badge,
+  badgeTone = 'done',
   compact = false,
 }: BarChartProps) {
   const maxValue = Math.max(...array, 1);
   // Hide numeric labels when bars get narrow so text never collides
-  const showLabels = !compact && array.length <= 28;
+  const showLabels = compact ? array.length <= 16 : array.length <= 28;
 
   return (
     <section
@@ -42,7 +48,17 @@ export function BarChart({
       aria-label={title}
     >
       <div className="visualizer-topbar">
-        <h2 className="panel-title">{title}</h2>
+        <div className="visualizer-heading">
+          <div className="title-with-badge">
+            <h2 className="panel-title">{title}</h2>
+            {badge && (
+              <span className={`race-badge race-badge--${badgeTone}`}>
+                {badge}
+              </span>
+            )}
+          </div>
+          {subtitle && <span className="visualizer-subtitle">{subtitle}</span>}
+        </div>
 
         <div className="stats-row" aria-live="polite">
           <div className="stat-chip">

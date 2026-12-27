@@ -13,7 +13,12 @@ export interface SortStep {
   writes: number;
 }
 
-export type AlgorithmId = 'bubble';
+export type AlgorithmId =
+  | 'bubble'
+  | 'selection'
+  | 'insertion'
+  | 'merge'
+  | 'quick';
 
 export type CodeLanguage = 'java' | 'python';
 
@@ -26,6 +31,7 @@ export interface CodeLine {
 export interface AlgorithmInfo {
   id: AlgorithmId;
   name: string;
+  shortName: string;
   description: string;
   complexity: {
     best: string;
